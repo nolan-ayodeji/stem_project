@@ -1,0 +1,35 @@
+Logging to: consolerun_1144am_sep12.txt
+Run started at: 2025-09-12 11:44:28
+--------------------------------------------------
+Loading images...
+Found 13 files belonging to 2 classes.
+Classes: ['onedot', 'twodots']
+Building model...
+Training...
+Epoch 1/5
+[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 396ms/step - accuracy: 0.4615 - loss: 0.8105[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 401ms/step - accuracy: 0.4615 - loss: 0.8105
+Epoch 2/5
+[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 63ms/step - accuracy: 0.5385 - loss: 29.1450[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 67ms/step - accuracy: 0.5385 - loss: 29.1450
+Epoch 3/5
+[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 57ms/step - accuracy: 0.5385 - loss: 12.7256[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 61ms/step - accuracy: 0.5385 - loss: 12.7256
+Epoch 4/5
+[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 60ms/step - accuracy: 0.4615 - loss: 4.5223[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 65ms/step - accuracy: 0.4615 - loss: 4.5223
+Epoch 5/5
+[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 74ms/step - accuracy: 0.4615 - loss: 5.0056[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 78ms/step - accuracy: 0.4615 - loss: 5.0056
+Done!
+
+Testing predictions...
+[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 28ms/step[1m1/1[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 33ms/step
+Image 1: Predicted=twodots (72.9%), Actual=onedot
+Image 2: Predicted=twodots (72.8%), Actual=onedot
+Image 3: Predicted=twodots (73.0%), Actual=twodots
+Image 4: Predicted=twodots (73.0%), Actual=twodots
+Image 5: Predicted=twodots (72.9%), Actual=onedot
+Image 6: Predicted=twodots (72.9%), Actual=twodots
+Image 7: Predicted=twodots (73.0%), Actual=twodots
+Image 8: Predicted=twodots (72.9%), Actual=onedot
+Image 9: Predicted=twodots (72.8%), Actual=onedot
+Image 10: Predicted=twodots (72.7%), Actual=onedot
+Image 11: Predicted=twodots (72.9%), Actual=twodots
+Image 12: Predicted=twodots (72.8%), Actual=onedot
+Image 13: Predicted=twodots (72.9%), Actual=twodots

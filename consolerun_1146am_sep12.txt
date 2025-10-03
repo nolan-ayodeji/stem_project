@@ -1,0 +1,7 @@
+Logging to: consolerun_1146am_sep12.txt
+Run started at: 2025-09-12 11:46:55
+--------------------------------------------------
+Loading images...
+Found 13 files belonging to 2 classes.
+Classes: ['onedot', 'twodots']
+Building model...

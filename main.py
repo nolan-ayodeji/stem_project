@@ -3,9 +3,10 @@ from tensorflow import keras
 import sys
 from datetime import datetime
 import os
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout
 
 
-
+# --- Logger Class (Keep as is) ---
 class Tee:
     def __init__(self, *files):
         self.files = files
@@ -20,13 +21,9 @@ class Tee:
             f.flush()
 
 
-# Create filename with current date/time
 now = datetime.now()
-filename = now.strftime("consolerun_%I%M%p_%b%d.txt").lower()
+filename = now.strftime("consolerun_%I%M%p_%b%d_DEEP.txt").lower()
 log_file = open(filename, 'w')
-
-# Redirect output to both console and file
-# 2
 original_stdout = sys.stdout
 sys.stdout = Tee(sys.stdout, log_file)
 
@@ -34,14 +31,14 @@ print(f"Logging to: {filename}")
 print(f"Run started at: {now.strftime('%Y-%m-%d %H:%M:%S')}")
 print("-" * 50)
 print("Loading images...")
-# Load the training data
+
+# --- DATA LOADING (Keep as is) ---
 train_dataset = tf.keras.utils.image_dataset_from_directory(
     'train',
     image_size=(224, 224),
     batch_size=32
 )
 
-# Get class info
 class_names = train_dataset.class_names
 num_classes = len(class_names)
 print(f"Classes: {class_names}")
@@ -49,23 +46,29 @@ print(f"Classes: {class_names}")
 # Normalize pixels to 0-1 range
 train_dataset = train_dataset.map(lambda x, y: (x / 255.0, y))
 
-print("Building model...")
-# Simple CNN
+# --- REVISED MODEL BUILDING ---
+print("Building DEEPER model...")
 model = keras.Sequential([
-    keras.layers.Conv2D(16, 3, activation='relu', input_shape=(224, 224, 3)),
-    keras.layers.MaxPooling2D(),
-    # *** ADDED: Second convolution layer ***
-    keras.layers.Conv2D(32, 3, activation='relu'),
-    keras.layers.MaxPooling2D(),
-    keras.layers.Flatten(),
+    # Block 1 (More filters)
+    Conv2D(32, 3, activation='relu', input_shape=(224, 224, 3)),
+    MaxPooling2D(),
 
-    # *** ADDED: Dropout to prevent overfitting ***
-    keras.layers.Dropout(0.5),
-    keras.layers.Dense(32, activation='relu'),
-    keras.layers.Dense(num_classes, activation='softmax')
+    # Block 2 (Increased depth)
+    Conv2D(64, 3, activation='relu'),
+    MaxPooling2D(),
+
+    # *** NEW BLOCK 3: Added for deeper feature extraction ***
+    Conv2D(128, 3, activation='relu'),
+    MaxPooling2D(),
+
+    Flatten(),
+
+    Dropout(0.5),  # Standard Dropout is fine now with large data
+    Dense(128, activation='relu'),  # Increased dense layer size for capacity
+    Dense(num_classes, activation='softmax')
 ])
 
-# Compile
+# Compile (Keep as is)
 model.compile(
     optimizer='adam',
     loss='sparse_categorical_crossentropy',
@@ -73,16 +76,17 @@ model.compile(
 )
 
 print("Training...")
-# Train for just a few epochs since you have limited data
-model.fit(train_dataset, epochs=5)
+# Train for 10 epochs now that you have sufficient data
+model.fit(train_dataset, epochs=10)
 
 print("Done!")
 
-# After training, test on the same data to see predictions
+# --- Testing predictions (Keep as is) ---
 print("\nTesting predictions...")
+# Predict on the first batch only to see progress
 for images, labels in train_dataset.take(1):
     predictions = model.predict(images)
-
+    # ... (prediction loop code) ...
     for i in range(len(predictions)):
         predicted_class = class_names[tf.argmax(predictions[i])]
         actual_class = class_names[labels[i]]
@@ -90,9 +94,6 @@ for images, labels in train_dataset.take(1):
         max_confidence = tf.reduce_max(confidence)
 
         print(f"Image {i + 1}: Predicted={predicted_class} ({max_confidence:.1%}), Actual={actual_class}")
-
-
-
 
 sys.stdout = original_stdout
 log_file.close()
